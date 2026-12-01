@@ -10,7 +10,7 @@
 // @run-at       document-idle
 // ==/UserScript==
 (function() {
-	//#region src/pricing.ts
+	// src/pricing.ts
 	function parsePrice(text, label) {
 		const escapedLabel = label.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 		const match = text.match(new RegExp(`${escapedLabel}[：:]\\s*([\\d,]+)元`, "u"));
@@ -26,8 +26,7 @@
 			saved: 100 - price
 		};
 	}
-	//#endregion
-	//#region src/dom.ts
+	// src/dom.ts
 	const BADGE_ATTRIBUTE = "data-bookwalker-price-percentage";
 	const ORIGINAL_PRICE_SELECTOR = ".txt_del";
 	function createBadge(price, saved) {
@@ -61,8 +60,7 @@
 			badge.insertAdjacentElement("afterend", document.createElement("br"));
 		}
 	}
-	//#endregion
-	//#region src/index.ts
+	// src/index.ts
 	let updateScheduled = false;
 	function scheduleUpdate() {
 		if (updateScheduled) return;
@@ -77,5 +75,4 @@
 		childList: true,
 		subtree: true
 	});
-	//#endregion
 })();
